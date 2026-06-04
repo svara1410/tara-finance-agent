@@ -4,7 +4,7 @@
     "buildCommand": "npm install"
   },
   "deploy": {
-    "startCommand": "npm start",
+    "startCommand": "node_modules/.bin/tsx src/server.ts",
     "restartPolicyType": "ON_FAILURE"
   }
 }
