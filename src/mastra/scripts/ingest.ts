@@ -8,11 +8,8 @@ dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pool = new Pool({
-  user: "postgres",
-  password: "postgres",
-  host: "localhost",
-  port: 5432,
-  database: "provue_tara",
+  connectionString: process.env.DATABASE_URL || "postgresql://postgres:postgres@localhost:5432/provue_tara",
+  ssl: process.env.DATABASE_URL?.includes("render.com") ? { rejectUnauthorized: false } : false,
 });
 
 const DATA_DIR = process.env.DATA_DIR ||
