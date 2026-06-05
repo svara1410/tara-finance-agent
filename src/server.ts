@@ -305,7 +305,7 @@ app.post("/ask", async (req, res) => {
               toolResult = { error: "unknown tool" };
             }
           } catch (toolErr: any) {
-            console.error(`[${requestId}] Tool error:`, toolErr.message);
+            console.error(`[${requestId}] Tool error:`, toolErr.message, toolErr.stack);;
             toolResult = { error: toolErr.message };
           }
 
